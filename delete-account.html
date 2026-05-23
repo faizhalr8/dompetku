@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hapus Akun - Duitku</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="dashboard-body">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo"><span class="logo-icon">◈</span><span class="logo-text">Duitku</span></a>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="sidebar-link"><span class="sidebar-icon">🏠</span><span>Dashboard</span></a>
+            <a href="settings.html" class="sidebar-link"><span class="sidebar-icon">⚙️</span><span>Pengaturan</span></a>
+        </nav>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+                <a href="settings.html" class="back-link">← Kembali</a>
+                <h1 class="page-title">Hapus Akun</h1>
+            </div>
+            <div class="topbar-right">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <div class="delete-account-container">
+                <!-- Warning Card -->
+                <div class="warning-card">
+                    <div class="warning-icon">⚠️</div>
+                    <h2>Yakin ingin menghapus akun?</h2>
+                    <p>Tindakan ini bersifat permanen dan tidak dapat dibatalkan.</p>
+                </div>
+
+                <!-- Consequences -->
+                <div class="consequences-card">
+                    <h3>Konsekuensi Penghapusan Akun:</h3>
+                    <ul class="consequence-list">
+                        <li class="consequence-item">
+                            <span class="consequence-icon">💰</span>
+                            <span>Saldo tersisa <strong>Rp 4.850.000</strong> akan hilang</span>
+                        </li>
+                        <li class="consequence-item">
+                            <span class="consequence-icon">📋</span>
+                            <span>Semua riwayat transaksi akan dihapus</span>
+                        </li>
+                        <li class="consequence-item">
+                            <span class="consequence-icon">🎁</span>
+                            <span>Poin rewards dan voucher hangus</span>
+                        </li>
+                        <li class="consequence-item">
+                            <span class="consequence-icon">🚫</span>
+                            <span>Akun tidak dapat dipulihkan kembali</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Alternative Options -->
+                <div class="alternative-card">
+                    <h3>Alternatif lain:</h3>
+                    <div class="alternative-options">
+                        <button class="btn btn-outline" style="width:100%">⏸️ Nonaktifkan Akun Sementara</button>
+                        <button class="btn btn-outline" style="width:100%">📥 Download Data Akun</button>
+                        <button class="btn btn-outline" style="width:100%">💬 Hubungi Customer Support</button>
+                    </div>
+                </div>
+
+                <!-- Delete Flow -->
+                <div class="delete-flow">
+                    <h3>Lanjutkan Penghapusan</h3>
+                    <div class="form-group">
+                        <label class="form-label">Masukkan Password</label>
+                        <input type="password" class="form-input" placeholder="Password akun kamu" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Masukkan PIN Transaksi</label>
+                        <input type="password" class="form-input" placeholder="6 digit PIN" maxlength="6" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Alasan penghapusan (opsional)</label>
+                        <select class="form-input">
+                            <option value="">Pilih alasan...</option>
+                            <option>Tidak menggunakan lagi</option>
+                            <option>Pindah ke layanan lain</option>
+                            <option>Masalah keamanan</option>
+                            <option>Alasan privasi</option>
+                            <option>Lainnya</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-danger btn-lg" style="width:100%" onclick="showDeleteModal()">
+                        Hapus Akun Permanen
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Final Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Konfirmasi Terakhir</h3>
+                <button class="modal-close" onclick="closeDeleteModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="otp-section">
+                    <p>Kami telah mengirim kode OTP ke nomor +62 812-****-7890</p>
+                    <div class="otp-inputs">
+                        <input type="text" maxlength="1" class="otp-input" />
+                        <input type="text" maxlength="1" class="otp-input" />
+                        <input type="text" maxlength="1" class="otp-input" />
+                        <input type="text" maxlength="1" class="otp-input" />
+                        <input type="text" maxlength="1" class="otp-input" />
+                        <input type="text" maxlength="1" class="otp-input" />
+                    </div>
+                    <p class="otp-resend">Kirim ulang kode dalam <strong>59 detik</strong></p>
+                </div>
+                <button class="btn btn-danger" style="width:100%">Konfirmasi Hapus Akun</button>
+                <button class="btn btn-ghost" style="width:100%; margin-top:8px" onclick="closeDeleteModal()">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <span class="toast-message">Berhasil!</span>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        function showDeleteModal() {
+            document.getElementById('deleteModal').classList.add('active');
+        }
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>

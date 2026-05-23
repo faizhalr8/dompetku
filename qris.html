@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QRIS - Duitku</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="dashboard-body">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo"><span class="logo-icon">◈</span><span class="logo-text">Duitku</span></a>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="sidebar-link"><span class="sidebar-icon">🏠</span><span>Dashboard</span></a>
+            <a href="transfer.html" class="sidebar-link"><span class="sidebar-icon">📤</span><span>Transfer</span></a>
+            <a href="qris.html" class="sidebar-link active"><span class="sidebar-icon">📱</span><span>QRIS</span></a>
+            <a href="topup.html" class="sidebar-link"><span class="sidebar-icon">💰</span><span>Top Up</span></a>
+            <a href="tagihan.html" class="sidebar-link"><span class="sidebar-icon">📋</span><span>Tagihan</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="settings.html" class="sidebar-link"><span class="sidebar-icon">⚙️</span><span>Pengaturan</span></a>
+            <a href="index.html" class="sidebar-link"><span class="sidebar-icon">🚪</span><span>Logout</span></a>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+                <h1 class="page-title">QRIS Payment</h1>
+            </div>
+            <div class="topbar-right">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><span class="theme-icon">🌙</span></button>
+                <div class="user-menu"><div class="avatar">AR</div><span class="user-name">Andi R.</span></div>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Tabs -->
+            <div class="tabs" style="margin-bottom:24px">
+                <button class="tab active" onclick="switchQrisTab('scan')">Scan QR</button>
+                <button class="tab" onclick="switchQrisTab('myqr')">QR Saya</button>
+            </div>
+
+            <!-- Scan QR Tab -->
+            <div id="scanTab" class="qris-tab">
+                <div class="qris-scanner-card">
+                    <div class="scanner-area">
+                        <div class="scanner-frame">
+                            <div class="scanner-corner tl"></div>
+                            <div class="scanner-corner tr"></div>
+                            <div class="scanner-corner bl"></div>
+                            <div class="scanner-corner br"></div>
+                            <div class="scanner-line"></div>
+                            <p class="scanner-text">Arahkan kamera ke kode QR</p>
+                        </div>
+                    </div>
+                    <div class="scanner-actions">
+                        <button class="btn btn-primary" onclick="simulateScan()">📷 Simulasi Scan</button>
+                        <button class="btn btn-outline">🖼️ Upload dari Galeri</button>
+                    </div>
+                </div>
+
+                <!-- Recent QRIS Payments -->
+                <div class="card" style="margin-top:24px">
+                    <div class="card-header">
+                        <h3>Pembayaran QRIS Terakhir</h3>
+                    </div>
+                    <div class="transaction-list">
+                        <div class="transaction-item">
+                            <div class="transaction-icon expense">☕</div>
+                            <div class="transaction-info">
+                                <span class="transaction-name">Kopi Kenangan</span>
+                                <span class="transaction-date">Hari ini, 10:30</span>
+                            </div>
+                            <span class="transaction-amount negative">-Rp 35.000</span>
+                        </div>
+                        <div class="transaction-item">
+                            <div class="transaction-icon expense">🍔</div>
+                            <div class="transaction-info">
+                                <span class="transaction-name">Burger King</span>
+                                <span class="transaction-date">Kemarin, 12:45</span>
+                            </div>
+                            <span class="transaction-amount negative">-Rp 65.000</span>
+                        </div>
+                        <div class="transaction-item">
+                            <div class="transaction-icon expense">🛒</div>
+                            <div class="transaction-info">
+                                <span class="transaction-name">Indomaret</span>
+                                <span class="transaction-date">22 Mei, 18:20</span>
+                            </div>
+                            <span class="transaction-amount negative">-Rp 48.500</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My QR Tab -->
+            <div id="myqrTab" class="qris-tab" style="display:none">
+                <div class="myqr-card">
+                    <div class="myqr-header">
+                        <div class="avatar avatar-lg">AR</div>
+                        <h3>Andi Rahmawan</h3>
+                        <p>@andirahmawan</p>
+                    </div>
+                    <div class="myqr-code">
+                        <div class="qr-display">
+                            <div class="qr-pattern">
+                                <span style="font-size:5rem;opacity:0.3">◈</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="myqr-actions">
+                        <button class="btn btn-outline">📥 Simpan QR</button>
+                        <button class="btn btn-outline">📤 Bagikan</button>
+                    </div>
+                    <div class="myqr-amount">
+                        <label class="form-label">Set Nominal (opsional)</label>
+                        <input type="text" class="form-input" placeholder="Rp 0" oninput="formatAmount(this)" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Payment Confirmation Modal -->
+    <div class="modal-overlay" id="qrisPayModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Konfirmasi Pembayaran</h3>
+                <button class="modal-close" onclick="closeQrisModal()">✕</button>
+            </div>
+            <div class="modal-body" style="text-align:center">
+                <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:8px">Bayar ke</p>
+                <h3 style="margin-bottom:4px" id="qrisMerchant">Kopi Kenangan - Sudirman</h3>
+                <p style="font-size:2rem;font-weight:800;color:var(--primary);margin-bottom:24px" id="qrisAmount">Rp 35.000</p>
+                <div class="transfer-summary" style="display:block;margin-bottom:20px">
+                    <div class="summary-row"><span>Subtotal</span><span>Rp 35.000</span></div>
+                    <div class="summary-row"><span>Cashback 10%</span><span class="text-success">-Rp 3.500</span></div>
+                    <div class="summary-row total"><span>Total Bayar</span><span>Rp 31.500</span></div>
+                </div>
+                <button class="btn btn-primary btn-lg" style="width:100%" onclick="processQrisPayment()">Bayar Sekarang</button>
+                <button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="closeQrisModal()">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="qrisSuccessModal">
+        <div class="modal" style="text-align:center">
+            <div style="font-size:4rem;margin-bottom:16px">✅</div>
+            <h3 style="margin-bottom:8px">Pembayaran Berhasil!</h3>
+            <p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:4px">Kopi Kenangan - Sudirman</p>
+            <p style="font-size:1.5rem;font-weight:800;color:var(--primary);margin-bottom:8px">Rp 31.500</p>
+            <p style="font-size:0.8rem;color:var(--secondary)">🎁 Cashback Rp 3.500 masuk ke saldo</p>
+            <button class="btn btn-primary" style="width:100%;margin-top:24px" onclick="window.location.href='dashboard.html'">Selesai</button>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="bottom-nav-item"><span class="bottom-nav-icon">🏠</span><span class="bottom-nav-label">Home</span></a>
+        <a href="#" class="bottom-nav-item"><span class="bottom-nav-icon">📊</span><span class="bottom-nav-label">Analitik</span></a>
+        <a href="qris.html" class="bottom-nav-item bottom-nav-center active"><span class="bottom-nav-icon">📱</span></a>
+        <a href="#" class="bottom-nav-item"><span class="bottom-nav-icon">🎁</span><span class="bottom-nav-label">Rewards</span></a>
+        <a href="settings.html" class="bottom-nav-item"><span class="bottom-nav-icon">👤</span><span class="bottom-nav-label">Profil</span></a>
+    </nav>
+
+    <div class="toast" id="toast"><span class="toast-icon">✅</span><span class="toast-message">Berhasil!</span></div>
+
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        function switchQrisTab(tab) {
+            document.querySelectorAll('.qris-tab').forEach(t => t.style.display = 'none');
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            if (tab === 'scan') {
+                document.getElementById('scanTab').style.display = 'block';
+                document.querySelectorAll('.tab')[0].classList.add('active');
+            } else {
+                document.getElementById('myqrTab').style.display = 'block';
+                document.querySelectorAll('.tab')[1].classList.add('active');
+            }
+        }
+
+        function simulateScan() {
+            document.getElementById('qrisPayModal').classList.add('active');
+        }
+
+        function closeQrisModal() {
+            document.getElementById('qrisPayModal').classList.remove('active');
+        }
+
+        function processQrisPayment() {
+            document.getElementById('qrisPayModal').classList.remove('active');
+            setTimeout(() => {
+                document.getElementById('qrisSuccessModal').classList.add('active');
+            }, 300);
+        }
+
+        function formatAmount(input) {
+            let value = input.value.replace(/[^0-9]/g, '');
+            if (value) {
+                value = parseInt(value).toLocaleString('id-ID');
+                input.value = 'Rp ' + value;
+            } else {
+                input.value = '';
+            }
+        }
+    </script>
+</body>
+</html>

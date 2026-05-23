@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan - Duitku</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar (same as dashboard) -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">◈</span>
+                <span class="logo-text">Duitku</span>
+            </a>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="sidebar-link">
+                <span class="sidebar-icon">🏠</span><span>Dashboard</span>
+            </a>
+            <a href="#" class="sidebar-link">
+                <span class="sidebar-icon">📤</span><span>Transfer</span>
+            </a>
+            <a href="#" class="sidebar-link">
+                <span class="sidebar-icon">📱</span><span>QRIS</span>
+            </a>
+            <a href="#" class="sidebar-link">
+                <span class="sidebar-icon">💰</span><span>Top Up</span>
+            </a>
+            <a href="#" class="sidebar-link">
+                <span class="sidebar-icon">📊</span><span>Analitik</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="settings.html" class="sidebar-link active">
+                <span class="sidebar-icon">⚙️</span><span>Pengaturan</span>
+            </a>
+            <a href="index.html" class="sidebar-link">
+                <span class="sidebar-icon">🚪</span><span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+                <h1 class="page-title">Pengaturan</h1>
+            </div>
+            <div class="topbar-right">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <div class="user-menu">
+                    <div class="avatar">AR</div>
+                    <span class="user-name">Andi R.</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <div class="settings-grid">
+                <!-- Profile Section -->
+                <a href="profile.html" class="settings-card">
+                    <div class="settings-card-icon">👤</div>
+                    <div class="settings-card-info">
+                        <h3>Profil Pengguna</h3>
+                        <p>Nama, email, nomor HP, foto profil</p>
+                    </div>
+                    <span class="settings-arrow">→</span>
+                </a>
+
+                <!-- Security -->
+                <a href="security.html" class="settings-card">
+                    <div class="settings-card-icon">🔒</div>
+                    <div class="settings-card-info">
+                        <h3>Keamanan Akun</h3>
+                        <p>Password, PIN, 2FA, biometrik</p>
+                    </div>
+                    <span class="settings-arrow">→</span>
+                </a>
+
+                <!-- Privacy -->
+                <a href="privacy.html" class="settings-card">
+                    <div class="settings-card-icon">🛡️</div>
+                    <div class="settings-card-info">
+                        <h3>Privasi</h3>
+                        <p>Pengaturan data dan visibilitas akun</p>
+                    </div>
+                    <span class="settings-arrow">→</span>
+                </a>
+
+                <!-- Notifications -->
+                <div class="settings-card">
+                    <div class="settings-card-icon">🔔</div>
+                    <div class="settings-card-info">
+                        <h3>Notifikasi</h3>
+                        <p>Push notification, email, SMS</p>
+                    </div>
+                    <span class="settings-arrow">→</span>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="settings-card">
+                    <div class="settings-card-icon">💳</div>
+                    <div class="settings-card-info">
+                        <h3>Metode Pembayaran</h3>
+                        <p>Kartu, rekening bank, e-wallet</p>
+                    </div>
+                    <span class="settings-arrow">→</span>
+                </div>
+
+                <!-- Login History -->
+                <div class="settings-card">
+                    <div class="settings-card-icon">📋</div>
+                    <div class="settings-card-info">
+                        <h3>Riwayat Login</h3>
+                        <p>Aktivitas login dan perangkat</p>
+                    </div>
+                    <span class="settings-arrow">→</span>
+                </div>
+
+                <!-- Delete Account -->
+                <a href="delete-account.html" class="settings-card settings-card-danger">
+                    <div class="settings-card-icon">⚠️</div>
+                    <div class="settings-card-info">
+                        <h3>Hapus Akun</h3>
+                        <p>Hapus akun dan semua data secara permanen</p>
+                    </div>
+                    <span class="settings-arrow">→</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="bottom-nav-item">
+            <span class="bottom-nav-icon">🏠</span><span class="bottom-nav-label">Home</span>
+        </a>
+        <a href="#" class="bottom-nav-item">
+            <span class="bottom-nav-icon">📊</span><span class="bottom-nav-label">Analitik</span>
+        </a>
+        <a href="#" class="bottom-nav-item bottom-nav-center">
+            <span class="bottom-nav-icon">📱</span>
+        </a>
+        <a href="#" class="bottom-nav-item">
+            <span class="bottom-nav-icon">🎁</span><span class="bottom-nav-label">Rewards</span>
+        </a>
+        <a href="settings.html" class="bottom-nav-item active">
+            <span class="bottom-nav-icon">👤</span><span class="bottom-nav-label">Profil</span>
+        </a>
+    </nav>
+
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keamanan - Duitku</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="dashboard-body">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo"><span class="logo-icon">◈</span><span class="logo-text">Duitku</span></a>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="sidebar-link"><span class="sidebar-icon">🏠</span><span>Dashboard</span></a>
+            <a href="settings.html" class="sidebar-link"><span class="sidebar-icon">⚙️</span><span>Pengaturan</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="index.html" class="sidebar-link"><span class="sidebar-icon">🚪</span><span>Logout</span></a>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+                <a href="settings.html" class="back-link">← Kembali</a>
+                <h1 class="page-title">Keamanan Akun</h1>
+            </div>
+            <div class="topbar-right">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Security Score -->
+            <div class="security-score-card">
+                <div class="score-visual">
+                    <div class="score-circle strong">
+                        <span class="score-number">85</span>
+                        <span class="score-label">/ 100</span>
+                    </div>
+                </div>
+                <div class="score-info">
+                    <h3>Keamanan Akun: <span class="text-success">Kuat</span></h3>
+                    <p>Akunmu sudah cukup aman. Aktifkan 2FA untuk proteksi maksimal.</p>
+                    <div class="strength-bar strength-strong">
+                        <div class="strength-segment"></div>
+                        <div class="strength-segment"></div>
+                        <div class="strength-segment"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Settings -->
+            <div class="settings-section">
+                <h3 class="settings-section-title">Autentikasi</h3>
+                <div class="settings-item">
+                    <div class="settings-item-left">
+                        <span class="settings-item-icon">🔑</span>
+                        <div>
+                            <span class="settings-item-label">Ubah Password</span>
+                            <span class="settings-item-desc">Terakhir diubah 30 hari lalu</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-ghost btn-sm">Ubah</button>
+                </div>
+                <div class="settings-item">
+                    <div class="settings-item-left">
+                        <span class="settings-item-icon">🔢</span>
+                        <div>
+                            <span class="settings-item-label">PIN Transaksi</span>
+                            <span class="settings-item-desc">6 digit PIN untuk konfirmasi transaksi</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-ghost btn-sm">Ubah</button>
+                </div>
+                <div class="settings-item">
+                    <div class="settings-item-left">
+                        <span class="settings-item-icon">📲</span>
+                        <div>
+                            <span class="settings-item-label">2FA Verification</span>
+                            <span class="settings-item-desc">Verifikasi dua langkah via SMS/Authenticator</span>
+                        </div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="settings-item">
+                    <div class="settings-item-left">
+                        <span class="settings-item-icon">👤</span>
+                        <div>
+                            <span class="settings-item-label">Face ID / Biometrik</span>
+                            <span class="settings-item-desc">Login dengan sidik jari atau wajah</span>
+                        </div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3 class="settings-section-title">Perangkat & Sesi</h3>
+                <div class="settings-item">
+                    <div class="settings-item-left">
+                        <span class="settings-item-icon">📱</span>
+                        <div>
+                            <span class="settings-item-label">Device Management</span>
+                            <span class="settings-item-desc">3 perangkat terhubung</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-ghost btn-sm">Kelola</button>
+                </div>
+                <div class="settings-item">
+                    <div class="settings-item-left">
+                        <span class="settings-item-icon">📋</span>
+                        <div>
+                            <span class="settings-item-label">Login History</span>
+                            <span class="settings-item-desc">Lihat semua aktivitas login</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-ghost btn-sm">Lihat</button>
+                </div>
+                <div class="settings-item">
+                    <div class="settings-item-left">
+                        <span class="settings-item-icon">🔄</span>
+                        <div>
+                            <span class="settings-item-label">Session Management</span>
+                            <span class="settings-item-desc">2 sesi aktif saat ini</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-ghost btn-sm">Kelola</button>
+                </div>
+                <div class="settings-item">
+                    <div class="settings-item-left">
+                        <span class="settings-item-icon">🚪</span>
+                        <div>
+                            <span class="settings-item-label">Logout Semua Perangkat</span>
+                            <span class="settings-item-desc">Keluar dari semua sesi aktif</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-danger btn-sm">Logout Semua</button>
+                </div>
+            </div>
+
+            <!-- Security Recommendations -->
+            <div class="settings-section">
+                <h3 class="settings-section-title">Rekomendasi Keamanan</h3>
+                <div class="recommendation-list">
+                    <div class="recommendation-item done">
+                        <span class="rec-icon">✅</span>
+                        <span>Password kuat sudah diatur</span>
+                    </div>
+                    <div class="recommendation-item done">
+                        <span class="rec-icon">✅</span>
+                        <span>Biometrik aktif</span>
+                    </div>
+                    <div class="recommendation-item pending">
+                        <span class="rec-icon">⚠️</span>
+                        <span>Aktifkan Authenticator App untuk 2FA lebih aman</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <span class="toast-message">Berhasil!</span>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

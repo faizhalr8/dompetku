@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bayar Tagihan - Duitku</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="dashboard-body">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo"><span class="logo-icon">◈</span><span class="logo-text">Duitku</span></a>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="sidebar-link"><span class="sidebar-icon">🏠</span><span>Dashboard</span></a>
+            <a href="transfer.html" class="sidebar-link"><span class="sidebar-icon">📤</span><span>Transfer</span></a>
+            <a href="qris.html" class="sidebar-link"><span class="sidebar-icon">📱</span><span>QRIS</span></a>
+            <a href="topup.html" class="sidebar-link"><span class="sidebar-icon">💰</span><span>Top Up</span></a>
+            <a href="tagihan.html" class="sidebar-link active"><span class="sidebar-icon">📋</span><span>Tagihan</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="settings.html" class="sidebar-link"><span class="sidebar-icon">⚙️</span><span>Pengaturan</span></a>
+            <a href="index.html" class="sidebar-link"><span class="sidebar-icon">🚪</span><span>Logout</span></a>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+                <h1 class="page-title">Bayar Tagihan</h1>
+            </div>
+            <div class="topbar-right">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><span class="theme-icon">🌙</span></button>
+                <div class="user-menu"><div class="avatar">AR</div><span class="user-name">Andi R.</span></div>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Bill Categories -->
+            <div class="card" style="margin-bottom:24px">
+                <h3 style="margin-bottom:16px;font-size:1rem;font-weight:700">Kategori Tagihan</h3>
+                <div class="bill-categories">
+                    <button class="bill-cat-btn active" onclick="selectBillCat(this, 'listrik')">
+                        <span>⚡</span><span>Listrik</span>
+                    </button>
+                    <button class="bill-cat-btn" onclick="selectBillCat(this, 'air')">
+                        <span>💧</span><span>Air PDAM</span>
+                    </button>
+                    <button class="bill-cat-btn" onclick="selectBillCat(this, 'internet')">
+                        <span>🌐</span><span>Internet</span>
+                    </button>
+                    <button class="bill-cat-btn" onclick="selectBillCat(this, 'pulsa')">
+                        <span>📶</span><span>Pulsa</span>
+                    </button>
+                    <button class="bill-cat-btn" onclick="selectBillCat(this, 'bpjs')">
+                        <span>🏥</span><span>BPJS</span>
+                    </button>
+                    <button class="bill-cat-btn" onclick="selectBillCat(this, 'tv')">
+                        <span>📺</span><span>TV Kabel</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bill Form -->
+            <div class="card" style="margin-bottom:24px">
+                <form id="billForm" onsubmit="handleBillPayment(event)">
+                    <div class="form-group">
+                        <label class="form-label">Nomor Pelanggan / ID</label>
+                        <input type="text" class="form-input" id="billNumber" placeholder="Masukkan nomor pelanggan" required />
+                    </div>
+                    <button type="button" class="btn btn-outline" style="width:100%;margin-bottom:16px" onclick="checkBill()">Cek Tagihan</button>
+
+                    <!-- Bill Detail (hidden initially) -->
+                    <div id="billDetail" style="display:none">
+                        <div class="bill-detail-card">
+                            <div class="bill-detail-row">
+                                <span>Nama Pelanggan</span>
+                                <span id="billName">Andi Rahmawan</span>
+                            </div>
+                            <div class="bill-detail-row">
+                                <span>ID Pelanggan</span>
+                                <span id="billId">5432109876</span>
+                            </div>
+                            <div class="bill-detail-row">
+                                <span>Periode</span>
+                                <span>Mei 2026</span>
+                            </div>
+                            <div class="bill-detail-row">
+                                <span>Daya / Paket</span>
+                                <span>2200 VA</span>
+                            </div>
+                            <div class="bill-detail-row total">
+                                <span>Total Tagihan</span>
+                                <span id="billAmount">Rp 450.000</span>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:16px">Bayar Sekarang</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Saved Bills -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Tagihan Tersimpan</h3>
+                </div>
+                <div class="transaction-list">
+                    <div class="transaction-item" style="cursor:pointer" onclick="fillBill('5432109876')">
+                        <div class="transaction-icon expense">⚡</div>
+                        <div class="transaction-info">
+                            <span class="transaction-name">PLN - Rumah</span>
+                            <span class="transaction-date">ID: 5432109876</span>
+                        </div>
+                        <span class="badge badge-warning">Belum Bayar</span>
+                    </div>
+                    <div class="transaction-item" style="cursor:pointer" onclick="fillBill('1234567890')">
+                        <div class="transaction-icon expense">🌐</div>
+                        <div class="transaction-info">
+                            <span class="transaction-name">IndiHome</span>
+                            <span class="transaction-date">ID: 1234567890</span>
+                        </div>
+                        <span class="badge badge-success">Lunas</span>
+                    </div>
+                    <div class="transaction-item" style="cursor:pointer" onclick="fillBill('0987654321')">
+                        <div class="transaction-icon expense">💧</div>
+                        <div class="transaction-info">
+                            <span class="transaction-name">PDAM - Rumah</span>
+                            <span class="transaction-date">ID: 0987654321</span>
+                        </div>
+                        <span class="badge badge-warning">Belum Bayar</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="billSuccessModal">
+        <div class="modal" style="text-align:center">
+            <div style="font-size:4rem;margin-bottom:16px">✅</div>
+            <h3 style="margin-bottom:8px">Pembayaran Berhasil!</h3>
+            <p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:4px">Tagihan Listrik - Mei 2026</p>
+            <p style="font-size:1.5rem;font-weight:800;color:var(--primary);margin-bottom:24px">Rp 450.000</p>
+            <button class="btn btn-primary" style="width:100%" onclick="window.location.href='dashboard.html'">Kembali ke Dashboard</button>
+            <button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="document.getElementById('billSuccessModal').classList.remove('active')">Bayar Tagihan Lain</button>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="bottom-nav-item"><span class="bottom-nav-icon">🏠</span><span class="bottom-nav-label">Home</span></a>
+        <a href="#" class="bottom-nav-item"><span class="bottom-nav-icon">📊</span><span class="bottom-nav-label">Analitik</span></a>
+        <a href="qris.html" class="bottom-nav-item bottom-nav-center"><span class="bottom-nav-icon">📱</span></a>
+        <a href="#" class="bottom-nav-item"><span class="bottom-nav-icon">🎁</span><span class="bottom-nav-label">Rewards</span></a>
+        <a href="settings.html" class="bottom-nav-item"><span class="bottom-nav-icon">👤</span><span class="bottom-nav-label">Profil</span></a>
+    </nav>
+
+    <div class="toast" id="toast"><span class="toast-icon">✅</span><span class="toast-message">Berhasil!</span></div>
+
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        function selectBillCat(btn, cat) {
+            document.querySelectorAll('.bill-cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('billDetail').style.display = 'none';
+        }
+
+        function fillBill(id) {
+            document.getElementById('billNumber').value = id;
+            checkBill();
+        }
+
+        function checkBill() {
+            const num = document.getElementById('billNumber').value;
+            if (!num) { showToast('Masukkan nomor pelanggan', '⚠️'); return; }
+            document.getElementById('billId').textContent = num;
+            document.getElementById('billDetail').style.display = 'block';
+            showToast('Tagihan ditemukan');
+        }
+
+        function handleBillPayment(e) {
+            e.preventDefault();
+            document.getElementById('billSuccessModal').classList.add('active');
+        }
+    </script>
+</body>
+</html>

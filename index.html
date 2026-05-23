@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duitku - Keuangan Digital yang Cepat, Aman, dan Simpel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">◈</span>
+                <span class="logo-text">Duitku</span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#security" class="nav-link">Security</a></li>
+                <li><a href="#rewards" class="nav-link">Rewards</a></li>
+                <li><a href="#privacy" class="nav-link">Privacy</a></li>
+                <li><a href="#help" class="nav-link">Help</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-ghost" onclick="window.location.href='login.html'">Login</button>
+                <button class="btn btn-primary" onclick="window.location.href='register.html'">Register</button>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="hero-shape shape-1"></div>
+            <div class="hero-shape shape-2"></div>
+            <div class="hero-shape shape-3"></div>
+        </div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Keuangan Digital yang <span class="gradient-text">Cepat, Aman,</span> dan Simpel</h1>
+                <p class="hero-subtitle">Transfer gratis, QRIS, tabungan digital, keamanan modern, dan kontrol penuh akun kamu. Semua dalam satu aplikasi.</p>
+                <div class="hero-cta">
+                    <button class="btn btn-primary btn-lg" onclick="window.location.href='register.html'">Mulai Gratis</button>
+                    <button class="btn btn-outline btn-lg" onclick="window.location.href='login.html'">Lihat Demo</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">2M+</span>
+                        <span class="stat-label">Pengguna Aktif</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">99.9%</span>
+                        <span class="stat-label">Uptime</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">0</span>
+                        <span class="stat-label">Biaya Transfer</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="app-header-mock">
+                            <span class="greeting">Halo, Andi 👋</span>
+                            <span class="notif-icon">🔔</span>
+                        </div>
+                        <div class="balance-card-mock">
+                            <span class="balance-label">Saldo Utama</span>
+                            <span class="balance-amount">Rp 4.850.000</span>
+                        </div>
+                        <div class="quick-actions-mock">
+                            <div class="action-mock">📤<br><small>Transfer</small></div>
+                            <div class="action-mock">📱<br><small>QRIS</small></div>
+                            <div class="action-mock">💰<br><small>Top Up</small></div>
+                            <div class="action-mock">📋<br><small>Tagihan</small></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Floating Cards -->
+                <div class="floating-card card-balance">
+                    <span class="fc-icon">💳</span>
+                    <div class="fc-content">
+                        <span class="fc-title">Saldo Tersedia</span>
+                        <span class="fc-value">Rp 4.850.000</span>
+                    </div>
+                </div>
+                <div class="floating-card card-transfer">
+                    <span class="fc-icon">✅</span>
+                    <div class="fc-content">
+                        <span class="fc-title">Transfer Berhasil</span>
+                        <span class="fc-value">Rp 250.000</span>
+                    </div>
+                </div>
+                <div class="floating-card card-cashback">
+                    <span class="fc-icon">🎁</span>
+                    <div class="fc-content">
+                        <span class="fc-title">Cashback Masuk</span>
+                        <span class="fc-value">+Rp 15.000</span>
+                    </div>
+                </div>
+                <div class="floating-card card-notif">
+                    <span class="fc-icon">🔔</span>
+                    <div class="fc-content">
+                        <span class="fc-title">Transaksi Baru</span>
+                        <span class="fc-value">Top Up Berhasil</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Fitur Unggulan</span>
+                <h2 class="section-title">Semua yang Kamu Butuhkan dalam Satu Aplikasi</h2>
+                <p class="section-desc">Kelola keuanganmu dengan mudah, cepat, dan aman.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Transfer Instan</h3>
+                    <p>Kirim uang ke siapa saja dalam hitungan detik. Gratis tanpa biaya admin.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>QRIS Payment</h3>
+                    <p>Bayar di jutaan merchant dengan scan QR. Praktis dan cepat.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏦</div>
+                    <h3>Tabungan Harian</h3>
+                    <p>Nabung otomatis setiap hari. Capai target finansialmu lebih cepat.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Analitik Pengeluaran</h3>
+                    <p>Pantau kemana uangmu pergi dengan grafik yang mudah dipahami.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Top Up E-wallet</h3>
+                    <p>Isi saldo e-wallet favoritmu langsung dari Duitku.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Keamanan Berlapis</h3>
+                    <p>Proteksi ganda dengan biometrik, PIN, dan enkripsi end-to-end.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Pengaturan Privasi</h3>
+                    <p>Kontrol penuh siapa yang bisa melihat aktivitas akunmu.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h3>Kontrol Akun</h3>
+                    <p>Kelola perangkat, sesi login, dan preferensi akunmu dengan mudah.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics Section -->
+    <section class="analytics" id="analytics">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Analitik Pintar</span>
+                <h2 class="section-title">Pahami Keuanganmu dengan Lebih Baik</h2>
+                <p class="section-desc">Dashboard analitik yang simpel namun powerful.</p>
+            </div>
+            <div class="analytics-dashboard">
+                <div class="analytics-main">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h4>Pemasukan vs Pengeluaran</h4>
+                            <select class="chart-filter">
+                                <option>6 Bulan Terakhir</option>
+                                <option>3 Bulan Terakhir</option>
+                                <option>1 Tahun</option>
+                            </select>
+                        </div>
+                        <div class="chart-area">
+                            <div class="bar-chart">
+                                <div class="bar-group">
+                                    <div class="bar bar-income" style="height:70%"></div>
+                                    <div class="bar bar-expense" style="height:45%"></div>
+                                    <span class="bar-label">Jan</span>
+                                </div>
+                                <div class="bar-group">
+                                    <div class="bar bar-income" style="height:85%"></div>
+                                    <div class="bar bar-expense" style="height:55%"></div>
+                                    <span class="bar-label">Feb</span>
+                                </div>
+                                <div class="bar-group">
+                                    <div class="bar bar-income" style="height:60%"></div>
+                                    <div class="bar bar-expense" style="height:40%"></div>
+                                    <span class="bar-label">Mar</span>
+                                </div>
+                                <div class="bar-group">
+                                    <div class="bar bar-income" style="height:90%"></div>
+                                    <div class="bar bar-expense" style="height:65%"></div>
+                                    <span class="bar-label">Apr</span>
+                                </div>
+                                <div class="bar-group">
+                                    <div class="bar bar-income" style="height:75%"></div>
+                                    <div class="bar bar-expense" style="height:50%"></div>
+                                    <span class="bar-label">Mei</span>
+                                </div>
+                                <div class="bar-group">
+                                    <div class="bar bar-income" style="height:80%"></div>
+                                    <div class="bar bar-expense" style="height:48%"></div>
+                                    <span class="bar-label">Jun</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-legend">
+                            <span class="legend-item"><span class="legend-dot income"></span> Pemasukan</span>
+                            <span class="legend-item"><span class="legend-dot expense"></span> Pengeluaran</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="analytics-sidebar">
+                    <div class="stat-card">
+                        <div class="stat-card-icon">📈</div>
+                        <div class="stat-card-info">
+                            <span class="stat-card-label">Pemasukan Bulan Ini</span>
+                            <span class="stat-card-value">Rp 8.500.000</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon">📉</div>
+                        <div class="stat-card-info">
+                            <span class="stat-card-label">Pengeluaran Bulan Ini</span>
+                            <span class="stat-card-value">Rp 4.200.000</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon">🎯</div>
+                        <div class="stat-card-info">
+                            <span class="stat-card-label">Target Menabung</span>
+                            <span class="stat-card-value">72% Tercapai</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width:72%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon">🛒</div>
+                        <div class="stat-card-info">
+                            <span class="stat-card-label">Kategori Terbesar</span>
+                            <span class="stat-card-value">Makanan & Minuman</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Section -->
+    <section class="security" id="security">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Keamanan</span>
+                <h2 class="section-title">Proteksi Berlapis untuk Ketenangan Pikiran</h2>
+                <p class="section-desc">Teknologi keamanan terdepan melindungi setiap transaksimu.</p>
+            </div>
+            <div class="security-grid">
+                <div class="security-card">
+                    <div class="security-icon">👤</div>
+                    <h3>Face ID</h3>
+                    <p>Login dengan pengenalan wajah. Cepat dan aman tanpa perlu ingat password.</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">📲</div>
+                    <h3>OTP Verification</h3>
+                    <p>Verifikasi dua langkah untuk setiap transaksi penting.</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">🔐</div>
+                    <h3>Enkripsi Data</h3>
+                    <p>Enkripsi end-to-end AES-256 untuk semua data dan transaksi.</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">📱</div>
+                    <h3>Device Management</h3>
+                    <p>Kelola perangkat yang terhubung. Logout jarak jauh kapan saja.</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">🚨</div>
+                    <h3>Fraud Detection</h3>
+                    <p>AI mendeteksi aktivitas mencurigakan secara real-time.</p>
+                </div>
+                <div class="security-card">
+                    <div class="security-icon">📋</div>
+                    <h3>Login Activity</h3>
+                    <p>Pantau semua aktivitas login dan sesi aktif akunmu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rewards Section -->
+    <section class="rewards" id="rewards">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Rewards</span>
+                <h2 class="section-title">Makin Sering Pakai, Makin Banyak Untung</h2>
+                <p class="section-desc">Dapatkan cashback, voucher, dan promo menarik setiap hari.</p>
+            </div>
+            <div class="rewards-grid">
+                <div class="reward-card">
+                    <div class="reward-badge">Populer</div>
+                    <div class="reward-icon">💸</div>
+                    <h3>Cashback QRIS</h3>
+                    <p>Cashback hingga 30% setiap pembayaran QRIS di merchant favorit.</p>
+                    <span class="reward-tag">Hingga Rp 50.000</span>
+                </div>
+                <div class="reward-card">
+                    <div class="reward-badge">Baru</div>
+                    <div class="reward-icon">👥</div>
+                    <h3>Referral Bonus</h3>
+                    <p>Ajak teman gabung Duitku dan dapatkan bonus untuk kalian berdua.</p>
+                    <span class="reward-tag">Rp 25.000/referral</span>
+                </div>
+                <div class="reward-card">
+                    <div class="reward-icon">🎫</div>
+                    <h3>Voucher Digital</h3>
+                    <p>Tukar poin dengan voucher belanja, makan, dan hiburan.</p>
+                    <span class="reward-tag">100+ Merchant</span>
+                </div>
+                <div class="reward-card">
+                    <div class="reward-icon">🏪</div>
+                    <h3>Promo Merchant</h3>
+                    <p>Diskon eksklusif di merchant partner Duitku setiap minggu.</p>
+                    <span class="reward-tag">Update Mingguan</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Testimoni</span>
+                <h2 class="section-title">Dipercaya Jutaan Pengguna</h2>
+            </div>
+            <div class="testimonial-slider">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Transfer cepat banget, gak sampai 5 detik udah masuk. UI-nya juga enak dilihat."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AR</div>
+                        <div class="author-info">
+                            <span class="author-name">Andi Rahmawan</span>
+                            <span class="author-role">Freelancer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Fitur tabungan hariannya bikin aku konsisten nabung. Love it!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SP</div>
+                        <div class="author-info">
+                            <span class="author-name">Sari Putri</span>
+                            <span class="author-role">Mahasiswa</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Keamanannya top. Face ID + OTP bikin tenang. Recommended!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">BW</div>
+                        <div class="author-info">
+                            <span class="author-name">Budi Wicaksono</span>
+                            <span class="author-role">Entrepreneur</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="download" id="download">
+        <div class="container download-container">
+            <div class="download-content">
+                <h2 class="section-title">Download Duitku Sekarang</h2>
+                <p class="section-desc">Tersedia di App Store dan Google Play. Gratis, cepat, dan aman.</p>
+                <div class="download-buttons">
+                    <a href="#" class="store-btn">
+                        <span class="store-icon">🍎</span>
+                        <div class="store-info">
+                            <small>Download di</small>
+                            <strong>App Store</strong>
+                        </div>
+                    </a>
+                    <a href="#" class="store-btn">
+                        <span class="store-icon">▶️</span>
+                        <div class="store-info">
+                            <small>Download di</small>
+                            <strong>Google Play</strong>
+                        </div>
+                    </a>
+                </div>
+                <div class="qr-download">
+                    <div class="qr-code">
+                        <div class="qr-placeholder">QR</div>
+                    </div>
+                    <span class="qr-label">Scan untuk download</span>
+                </div>
+            </div>
+            <div class="download-visual">
+                <div class="phone-mockup phone-download">
+                    <div class="phone-screen">
+                        <div class="app-splash">
+                            <span class="splash-logo">◈</span>
+                            <span class="splash-text">Duitku</span>
+                            <span class="splash-tagline">Keuangan Digital Simpel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="help">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-icon">◈</span>
+                        <span class="logo-text">Duitku</span>
+                    </a>
+                    <p>Keuangan digital yang cepat, aman, dan simpel untuk semua.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="YouTube">▶️</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Bantuan</h4>
+                    <ul>
+                        <li><a href="#">Pusat Bantuan</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Hubungi Kami</a></li>
+                        <li><a href="#">Live Chat</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Lisensi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Perusahaan</h4>
+                    <ul>
+                        <li><a href="#">Tentang Kami</a></li>
+                        <li><a href="#">Karir</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press Kit</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Duitku. All rights reserved.</p>
+                <p>Terdaftar dan diawasi oleh Bank Indonesia & OJK.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <span class="toast-message">Berhasil!</span>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

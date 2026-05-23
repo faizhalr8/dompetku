@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transfer - Duitku</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="dashboard-body">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo"><span class="logo-icon">◈</span><span class="logo-text">Duitku</span></a>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="sidebar-link"><span class="sidebar-icon">🏠</span><span>Dashboard</span></a>
+            <a href="transfer.html" class="sidebar-link active"><span class="sidebar-icon">📤</span><span>Transfer</span></a>
+            <a href="qris.html" class="sidebar-link"><span class="sidebar-icon">📱</span><span>QRIS</span></a>
+            <a href="topup.html" class="sidebar-link"><span class="sidebar-icon">💰</span><span>Top Up</span></a>
+            <a href="tagihan.html" class="sidebar-link"><span class="sidebar-icon">📋</span><span>Tagihan</span></a>
+            <a href="#" class="sidebar-link"><span class="sidebar-icon">📊</span><span>Analitik</span></a>
+            <a href="#" class="sidebar-link"><span class="sidebar-icon">🎁</span><span>Rewards</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="settings.html" class="sidebar-link"><span class="sidebar-icon">⚙️</span><span>Pengaturan</span></a>
+            <a href="index.html" class="sidebar-link"><span class="sidebar-icon">🚪</span><span>Logout</span></a>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+                <h1 class="page-title">Transfer</h1>
+            </div>
+            <div class="topbar-right">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <div class="user-menu">
+                    <div class="avatar">AR</div>
+                    <span class="user-name">Andi R.</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Balance Info -->
+            <div class="transfer-balance">
+                <span class="tb-label">Saldo Tersedia</span>
+                <span class="tb-amount">Rp 4.850.000</span>
+            </div>
+
+            <!-- Transfer Form -->
+            <div class="transfer-card">
+                <h3>Kirim Uang</h3>
+
+                <!-- Recent Contacts -->
+                <div class="recent-contacts">
+                    <span class="rc-label">Kontak Terakhir:</span>
+                    <div class="rc-list">
+                        <button class="rc-item" onclick="fillContact('Sari Putri', '0812345678')">
+                            <div class="avatar" style="width:36px;height:36px;font-size:0.6rem">SP</div>
+                            <span>Sari</span>
+                        </button>
+                        <button class="rc-item" onclick="fillContact('Budi Wicaksono', '0898765432')">
+                            <div class="avatar" style="width:36px;height:36px;font-size:0.6rem">BW</div>
+                            <span>Budi</span>
+                        </button>
+                        <button class="rc-item" onclick="fillContact('Dewi Lestari', '0856789012')">
+                            <div class="avatar" style="width:36px;height:36px;font-size:0.6rem">DL</div>
+                            <span>Dewi</span>
+                        </button>
+                        <button class="rc-item" onclick="fillContact('Riko Pratama', '0877654321')">
+                            <div class="avatar" style="width:36px;height:36px;font-size:0.6rem">RP</div>
+                            <span>Riko</span>
+                        </button>
+                    </div>
+                </div>
+
+                <form id="transferForm" onsubmit="handleTransfer(event)">
+                    <div class="form-group">
+                        <label class="form-label">Tujuan Transfer</label>
+                        <select class="form-input" id="transferType" onchange="toggleTransferFields()">
+                            <option value="duitku">Sesama Duitku</option>
+                            <option value="bank">Transfer Bank</option>
+                            <option value="ewallet">E-Wallet Lain</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="bankField" style="display:none">
+                        <label class="form-label">Pilih Bank</label>
+                        <select class="form-input">
+                            <option value="">Pilih bank tujuan...</option>
+                            <option>BCA</option>
+                            <option>BNI</option>
+                            <option>BRI</option>
+                            <option>Mandiri</option>
+                            <option>CIMB Niaga</option>
+                            <option>Bank Jago</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Nomor Rekening / HP Tujuan</label>
+                        <input type="text" class="form-input" id="recipientNumber" placeholder="Masukkan nomor..." required />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Nama Penerima</label>
+                        <input type="text" class="form-input" id="recipientName" placeholder="Nama akan muncul otomatis" readonly />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Jumlah Transfer</label>
+                        <input type="text" class="form-input" id="transferAmount" placeholder="Rp 0" required oninput="formatAmount(this)" />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Catatan (opsional)</label>
+                        <input type="text" class="form-input" placeholder="Contoh: Bayar makan siang" />
+                    </div>
+
+                    <div class="transfer-summary" id="transferSummary" style="display:none">
+                        <div class="summary-row">
+                            <span>Jumlah Transfer</span>
+                            <span id="summaryAmount">Rp 0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Biaya Admin</span>
+                            <span class="text-success">Gratis</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span id="summaryTotal">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg" style="width:100%">Kirim Sekarang</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- PIN Modal -->
+    <div class="modal-overlay" id="pinModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Masukkan PIN</h3>
+                <button class="modal-close" onclick="closePinModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <p style="text-align:center;color:var(--text-secondary);font-size:0.85rem;margin-bottom:20px">
+                    Masukkan 6 digit PIN transaksi untuk konfirmasi
+                </p>
+                <div class="otp-inputs">
+                    <input type="password" maxlength="1" class="otp-input pin-input" />
+                    <input type="password" maxlength="1" class="otp-input pin-input" />
+                    <input type="password" maxlength="1" class="otp-input pin-input" />
+                    <input type="password" maxlength="1" class="otp-input pin-input" />
+                    <input type="password" maxlength="1" class="otp-input pin-input" />
+                    <input type="password" maxlength="1" class="otp-input pin-input" />
+                </div>
+                <button class="btn btn-primary btn-lg" style="width:100%;margin-top:20px" onclick="confirmTransfer()">Konfirmasi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal" style="text-align:center">
+            <div style="font-size:4rem;margin-bottom:16px">✅</div>
+            <h3 style="margin-bottom:8px">Transfer Berhasil!</h3>
+            <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:8px">Uang telah dikirim ke</p>
+            <p style="font-weight:700;margin-bottom:4px" id="successName">Sari Putri</p>
+            <p style="font-size:1.5rem;font-weight:800;color:var(--primary);margin-bottom:24px" id="successAmount">Rp 250.000</p>
+            <button class="btn btn-primary" style="width:100%" onclick="window.location.href='dashboard.html'">Kembali ke Dashboard</button>
+            <button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="resetTransfer()">Transfer Lagi</button>
+        </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="bottom-nav-item"><span class="bottom-nav-icon">🏠</span><span class="bottom-nav-label">Home</span></a>
+        <a href="#" class="bottom-nav-item"><span class="bottom-nav-icon">📊</span><span class="bottom-nav-label">Analitik</span></a>
+        <a href="qris.html" class="bottom-nav-item bottom-nav-center"><span class="bottom-nav-icon">📱</span></a>
+        <a href="#" class="bottom-nav-item"><span class="bottom-nav-icon">🎁</span><span class="bottom-nav-label">Rewards</span></a>
+        <a href="settings.html" class="bottom-nav-item"><span class="bottom-nav-icon">👤</span><span class="bottom-nav-label">Profil</span></a>
+    </nav>
+
+    <div class="toast" id="toast"><span class="toast-icon">✅</span><span class="toast-message">Berhasil!</span></div>
+
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/transfer.js"></script>
+</body>
+</html>

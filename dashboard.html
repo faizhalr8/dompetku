@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Duitku</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">◈</span>
+                <span class="logo-text">Duitku</span>
+            </a>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="sidebar-link active">
+                <span class="sidebar-icon">🏠</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="transfer.html" class="sidebar-link">
+                <span class="sidebar-icon">📤</span>
+                <span>Transfer</span>
+            </a>
+            <a href="qris.html" class="sidebar-link">
+                <span class="sidebar-icon">📱</span>
+                <span>QRIS</span>
+            </a>
+            <a href="topup.html" class="sidebar-link">
+                <span class="sidebar-icon">💰</span>
+                <span>Top Up</span>
+            </a>
+            <a href="tagihan.html" class="sidebar-link">
+                <span class="sidebar-icon">📋</span>
+                <span>Tagihan</span>
+            </a>
+            <a href="#" class="sidebar-link">
+                <span class="sidebar-icon">📊</span>
+                <span>Analitik</span>
+            </a>
+            <a href="#" class="sidebar-link">
+                <span class="sidebar-icon">🎁</span>
+                <span>Rewards</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="settings.html" class="sidebar-link">
+                <span class="sidebar-icon">⚙️</span>
+                <span>Pengaturan</span>
+            </a>
+            <a href="index.html" class="sidebar-link">
+                <span class="sidebar-icon">🚪</span>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Top Bar -->
+        <header class="dashboard-topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+                <h1 class="page-title">Dashboard</h1>
+            </div>
+            <div class="topbar-right">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button class="notif-btn" aria-label="Notifications">
+                    <span>🔔</span>
+                    <span class="notif-badge">3</span>
+                </button>
+                <div class="user-menu">
+                    <div class="avatar">AR</div>
+                    <span class="user-name">Andi R.</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Balance Card -->
+            <div class="balance-section">
+                <div class="balance-card-main">
+                    <div class="balance-info">
+                        <span class="balance-label">Saldo Utama</span>
+                        <h2 class="balance-amount">Rp 4.850.000</h2>
+                        <span class="balance-change positive">+12.5% dari bulan lalu</span>
+                    </div>
+                    <div class="balance-actions">
+                        <button class="btn btn-primary btn-sm">+ Top Up</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h3 class="section-label">Aksi Cepat</h3>
+                <div class="quick-actions-grid">
+                    <a href="transfer.html" class="quick-action-btn">
+                        <span class="qa-icon">📤</span>
+                        <span class="qa-label">Transfer</span>
+                    </a>
+                    <a href="qris.html" class="quick-action-btn">
+                        <span class="qa-icon">📱</span>
+                        <span class="qa-label">QRIS</span>
+                    </a>
+                    <a href="topup.html" class="quick-action-btn">
+                        <span class="qa-icon">💰</span>
+                        <span class="qa-label">Top Up</span>
+                    </a>
+                    <a href="tagihan.html" class="quick-action-btn">
+                        <span class="qa-icon">📋</span>
+                        <span class="qa-label">Tagihan</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Recent Transactions -->
+                <div class="card transactions-card">
+                    <div class="card-header">
+                        <h3>Transaksi Terakhir</h3>
+                        <a href="#" class="link-text">Lihat Semua</a>
+                    </div>
+                    <div class="transaction-list">
+                        <div class="transaction-item">
+                            <div class="transaction-icon income">📥</div>
+                            <div class="transaction-info">
+                                <span class="transaction-name">Transfer Masuk</span>
+                                <span class="transaction-date">Hari ini, 14:30</span>
+                            </div>
+                            <span class="transaction-amount positive">+Rp 1.500.000</span>
+                        </div>
+                        <div class="transaction-item">
+                            <div class="transaction-icon expense">🛒</div>
+                            <div class="transaction-info">
+                                <span class="transaction-name">Tokopedia</span>
+                                <span class="transaction-date">Hari ini, 10:15</span>
+                            </div>
+                            <span class="transaction-amount negative">-Rp 285.000</span>
+                        </div>
+                        <div class="transaction-item">
+                            <div class="transaction-icon expense">☕</div>
+                            <div class="transaction-info">
+                                <span class="transaction-name">Kopi Kenangan</span>
+                                <span class="transaction-date">Kemarin, 16:45</span>
+                            </div>
+                            <span class="transaction-amount negative">-Rp 35.000</span>
+                        </div>
+                        <div class="transaction-item">
+                            <div class="transaction-icon income">💸</div>
+                            <div class="transaction-info">
+                                <span class="transaction-name">Cashback QRIS</span>
+                                <span class="transaction-date">Kemarin, 12:00</span>
+                            </div>
+                            <span class="transaction-amount positive">+Rp 15.000</span>
+                        </div>
+                        <div class="transaction-item">
+                            <div class="transaction-icon expense">⚡</div>
+                            <div class="transaction-info">
+                                <span class="transaction-name">PLN Listrik</span>
+                                <span class="transaction-date">22 Mei 2026</span>
+                            </div>
+                            <span class="transaction-amount negative">-Rp 450.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spending Chart -->
+                <div class="card chart-card-dash">
+                    <div class="card-header">
+                        <h3>Pengeluaran Minggu Ini</h3>
+                    </div>
+                    <div class="mini-chart">
+                        <div class="mini-bar-chart">
+                            <div class="mini-bar" style="height:40%"><span>Sen</span></div>
+                            <div class="mini-bar" style="height:65%"><span>Sel</span></div>
+                            <div class="mini-bar" style="height:35%"><span>Rab</span></div>
+                            <div class="mini-bar active" style="height:80%"><span>Kam</span></div>
+                            <div class="mini-bar" style="height:55%"><span>Jum</span></div>
+                            <div class="mini-bar" style="height:70%"><span>Sab</span></div>
+                            <div class="mini-bar" style="height:25%"><span>Min</span></div>
+                        </div>
+                    </div>
+                    <div class="chart-summary">
+                        <span>Total: <strong>Rp 1.250.000</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Promo & Savings -->
+            <div class="dashboard-grid">
+                <div class="card promo-card">
+                    <div class="promo-content">
+                        <span class="promo-badge">Promo</span>
+                        <h3>Cashback 30% QRIS</h3>
+                        <p>Bayar pakai QRIS di merchant favorit, cashback hingga Rp 50.000</p>
+                        <button class="btn btn-primary btn-sm">Gunakan</button>
+                    </div>
+                </div>
+                <div class="card savings-card">
+                    <div class="card-header">
+                        <h3>Target Tabungan</h3>
+                        <span class="badge badge-info">Aktif</span>
+                    </div>
+                    <div class="savings-target">
+                        <div class="savings-info">
+                            <span class="savings-name">🏖️ Liburan Bali</span>
+                            <span class="savings-progress">Rp 3.600.000 / Rp 5.000.000</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width:72%"></div>
+                        </div>
+                        <span class="savings-percent">72% tercapai</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="bottom-nav-item active">
+            <span class="bottom-nav-icon">🏠</span>
+            <span class="bottom-nav-label">Home</span>
+        </a>
+        <a href="#" class="bottom-nav-item">
+            <span class="bottom-nav-icon">📊</span>
+            <span class="bottom-nav-label">Analitik</span>
+        </a>
+        <a href="#" class="bottom-nav-item bottom-nav-center">
+            <span class="bottom-nav-icon">📱</span>
+        </a>
+        <a href="#" class="bottom-nav-item">
+            <span class="bottom-nav-icon">🎁</span>
+            <span class="bottom-nav-label">Rewards</span>
+        </a>
+        <a href="settings.html" class="bottom-nav-item">
+            <span class="bottom-nav-icon">👤</span>
+            <span class="bottom-nav-label">Profil</span>
+        </a>
+    </nav>
+
+    <!-- FAB -->
+    <button class="fab" aria-label="Quick Action">+</button>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <span class="toast-message">Berhasil!</span>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
